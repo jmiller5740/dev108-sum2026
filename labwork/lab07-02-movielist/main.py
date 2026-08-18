@@ -20,19 +20,31 @@ def list(movie_list):
         i = 1
         for movie in movie_list:
             row = movie
-            print(str(i) + ". " + row[0] + " (" + str(row[1]) + ")")
+            print(str(i) + ". " + row[0] + " (" + str(row[1]) + ") $" +str(row[2]))
             i += 1
         print()
 
 def add(movie_list):
     name = input("Name: ")
     year = input("Year: ")
+    price = input("Price: ")
     movie = []
     movie.append(name)
     movie.append(year)
+    movie.append(price)
     movie_list.append(movie)
     print(movie[0] + " was added.\n")
-    
+def find(movie_list):
+    year = int(input("Year to search for: "))
+    found = []
+    for movie in movie_list:
+        
+        if movie[1] == year:
+            found.append(movie)
+    if len(found) != 0:
+        return found
+    else:
+        return "x"
 def delete(movie_list):
     number = int(input("Number: "))
     if number < 1 or number > len(movie_list):
@@ -42,9 +54,9 @@ def delete(movie_list):
         print(movie[0] + " was deleted.\n")
         
 def main():
-    movie_list = [["Monty Python and the Holy Grail", 1975],
-                  ["On the Waterfront", 1954],
-                  ["Cat on a Hot Tin Roof", 1958]]
+    movie_list = [["Monty Python and the Holy Grail", 1975, 5.00],
+                  ["On the Waterfront", 1954, 5.00],
+                  ["Cat on a Hot Tin Roof", 1958, 5.00]]
     
     display_menu()
     while True:        
@@ -55,6 +67,14 @@ def main():
             add(movie_list)
         elif command == "del":
             delete(movie_list)
+        elif command == "find":
+            valid_movies = find(movie_list)
+            if valid_movies != "x":
+                print("Found the following movies: ")
+                list(valid_movies)
+            else:
+                print("no movies from that year in the list.")
+                
         elif command == "exit":
             break
         else:

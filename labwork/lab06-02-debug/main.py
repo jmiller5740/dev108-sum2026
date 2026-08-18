@@ -11,7 +11,9 @@ score_total = 0
 test_score = 0
 
 while True:
+    
     test_score = input("Enter test score (or 'x' to quit): ")
+
     if test_score != "x":
         test_score = int(test_score)
         counter += 1
@@ -19,10 +21,15 @@ while True:
         break
     if test_score >= 0 and test_score <= 100:
         score_total += test_score
-        counter += 1
+    #remove one of the counters so its not incrementing twice
     else:
         print("Test score must be from 0 through 100. Score discarded. Try again.")   
 
+#checks for if the user hits x straight away so it doesnt divide by zero. 
+if counter > 0:
+    average_score = round(score_total / counter)
+else:
+    average_score = 0
 # calculate average score
 average_score = round(score_total / counter)
                 
